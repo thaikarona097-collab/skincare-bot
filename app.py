@@ -1,5 +1,6 @@
 import os
 import requests
+import pytz
 from datetime import datetime
 from flask import Flask, render_template, jsonify
 from apscheduler.schedulers.background import BackgroundScheduler
@@ -175,7 +176,7 @@ def evening_job():
 
 # ── Scheduler ─────────────────────────────────────────────────────────────────
 
-scheduler = BackgroundScheduler(timezone="Asia/Phnom_Penh")
+scheduler = BackgroundScheduler(timezone=pytz.timezone("Asia/Phnom_Penh"))
 scheduler.add_job(lambda: send(MORNING, "AM — Morning"), "cron", hour=7,  minute=0)
 scheduler.add_job(evening_job,                            "cron", hour=22, minute=0)
 scheduler.add_job(lambda: send(WEEKLY_SUMMARY, "Weekly Summary"), "cron", day_of_week="mon", hour=7, minute=10)
